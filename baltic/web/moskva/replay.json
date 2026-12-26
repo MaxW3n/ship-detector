@@ -1,0 +1,241 @@
+{
+ "view": [
+  30.1,
+  45.0,
+  31.6,
+  45.55
+ ],
+ "published": {
+  "lon": 30.925150000000002,
+  "lat": 45.17871944444444,
+  "source": "H I Sutton, Naval News, April 15, 2022"
+ },
+ "island": [
+  30.2045,
+  45.255
+ ],
+ "photo": {
+  "day": "2022-04-12",
+  "time": "08:55",
+  "lon": 30.8302,
+  "lat": 45.2358,
+  "length": 170,
+  "item": "S2B_MSIL2A_20220412T085549_R007_T36TUR_20220413T071904"
+ },
+ "frames": [
+  {
+   "day": "2022-04-12",
+   "time": "04:05",
+   "image": "radar-2022-04-12.webp",
+   "cover": 1.0,
+   "contacts": [
+    {
+     "lon": 30.90322,
+     "lat": 45.35584,
+     "size": "~110 m",
+     "brightness": 2393,
+     "chip": "chip-2022-04-12-3.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 19771
+    },
+    {
+     "lon": 30.86363,
+     "lat": 45.30735,
+     "size": "~120 m",
+     "brightness": 856,
+     "chip": "chip-2022-04-12-5.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 15096
+    },
+    {
+     "lon": 30.2844,
+     "lat": 45.33365,
+     "size": "~110 m",
+     "brightness": 629,
+     "chip": "chip-2022-04-12-7.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 53131
+    },
+    {
+     "lon": 30.84298,
+     "lat": 45.19389,
+     "size": "Length unclear",
+     "brightness": 622,
+     "chip": "chip-2022-04-12-6.png",
+     "main": true,
+     "fixed": false,
+     "m_published": 6662
+    },
+    {
+     "lon": 30.92901,
+     "lat": 45.3749,
+     "size": "~120 m",
+     "brightness": 613,
+     "chip": "chip-2022-04-12-2.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 21817
+    },
+    {
+     "lon": 30.23403,
+     "lat": 45.28235,
+     "size": "~130 m",
+     "brightness": 325,
+     "chip": "chip-2022-04-12-8.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 55422
+    },
+    {
+     "lon": 30.98845,
+     "lat": 45.30863,
+     "size": "~70 m",
+     "brightness": 191,
+     "chip": "chip-2022-04-12-4.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 15275
+    },
+    {
+     "lon": 30.19204,
+     "lat": 45.15719,
+     "size": "~90 m",
+     "brightness": 179,
+     "chip": "chip-2022-04-12-13.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 57555
+    }
+   ]
+  },
+  {
+   "day": "2022-04-13",
+   "time": "15:52",
+   "image": "radar-2022-04-13.webp",
+   "cover": 1.0,
+   "contacts": [
+    {
+     "lon": 30.86364,
+     "lat": 45.30738,
+     "size": "~160 m",
+     "brightness": 5033,
+     "chip": "chip-2022-04-13-10.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 15099
+    },
+    {
+     "lon": 30.92518,
+     "lat": 45.17867,
+     "size": "~200 m",
+     "brightness": 2690,
+     "chip": "chip-2022-04-13-1.png",
+     "main": true,
+     "fixed": false,
+     "m_published": 6
+    },
+    {
+     "lon": 30.90322,
+     "lat": 45.35604,
+     "size": "~140 m",
+     "brightness": 1860,
+     "chip": "chip-2022-04-13-11.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 19793
+    },
+    {
+     "lon": 30.93113,
+     "lat": 45.1966,
+     "size": "~120 m",
+     "brightness": 971,
+     "chip": "chip-2022-04-13-8.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 2043
+    },
+    {
+     "lon": 30.56588,
+     "lat": 45.17623,
+     "size": "~120 m",
+     "brightness": 812,
+     "chip": "chip-2022-04-13-7.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 28182
+    },
+    {
+     "lon": 30.92927,
+     "lat": 45.37471,
+     "size": "~110 m",
+     "brightness": 511,
+     "chip": "chip-2022-04-13-12.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 21797
+    },
+    {
+     "lon": 30.97158,
+     "lat": 45.20741,
+     "size": "~140 m",
+     "brightness": 491,
+     "chip": "chip-2022-04-13-9.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 4841
+    },
+    {
+     "lon": 30.90963,
+     "lat": 45.16801,
+     "size": "~110 m",
+     "brightness": 372,
+     "chip": "chip-2022-04-13-0.png",
+     "main": false,
+     "fixed": false,
+     "m_published": 1703
+    }
+   ]
+  },
+  {
+   "day": "2022-04-24",
+   "time": "04:05",
+   "image": "radar-2022-04-24.webp",
+   "cover": 1.0,
+   "contacts": [
+    {
+     "lon": 30.90323,
+     "lat": 45.35586,
+     "size": "~160 m",
+     "brightness": 2594,
+     "chip": "chip-2022-04-24-3.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 19773
+    },
+    {
+     "lon": 30.86363,
+     "lat": 45.30739,
+     "size": "~170 m",
+     "brightness": 1923,
+     "chip": "chip-2022-04-24-4.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 15100
+    },
+    {
+     "lon": 30.92895,
+     "lat": 45.37466,
+     "size": "~120 m",
+     "brightness": 677,
+     "chip": "chip-2022-04-24-2.png",
+     "main": false,
+     "fixed": true,
+     "m_published": 21791
+    }
+   ]
+  }
+ ]
+}

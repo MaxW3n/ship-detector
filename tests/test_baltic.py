@@ -54,7 +54,9 @@ def test_speck_cannot_steal_the_ship(run):
     s = [(d, *HERE, 0, 0) for d in range(-600, 601, 60)]; assert not run({5*10**8: s}, [obj(lon=25.00358), obj(lon=24.9982, length_m=20., peak_snr=15., n=1)])["unmatched"]
 def test_gps_jump(run): s = [(d, 24.5 if abs(d) < 400 else 25., 59.9, 0, 0) for d in range(-3000, 3001, 120)]; r = run({5*10**8: s}, [obj()]); assert not r["unmatched"] and r["counts"]["jumped"] == 1
 def test_ship_that_turned_after_a_gap(run):
-    s = [(1100, 25.12, 59.9, 15.6, 0)]; r = run({5*10**8: s}, [obj()], polls=range(800, 3600, 60)); assert r["rebuilt"] and not r["unmatched"]
+    s = [(1100, 25.12, 59.9, 15.6, 0)]; r = run({5*10**8: s}, [obj()], polls=range(800, 3600, 60)); assert r["rebuilt"] and not r["unmatched"] and r["counts"]["late"] == 1
+def test_patchy_radio_reception(run):
+    far = {240000001+i: [(-5000, 25.1, 59.9+i*.003, 0, 0), (5000, 25.1, 59.9+i*.003, 0, 0)] for i in range(5)}; r = run(far, [obj(lon=24.95, lat=59.86)]); assert not r["unmatched"] and r["counts"]["unheard"] == 1
 def test_no_history_there(run): r = run({}, [obj()], history=1); assert not r["unmatched"] and r["counts"]["no_history"] == 1
 def test_seen_on_another_date_is_fixed(run): assert run({}, [obj()], others=[obj(pas="other", scene="other")])["counts"]["fixed"] == 1
 def test_wrong_identity_number_still_counts(run): assert not run({123456789: [(d, *HERE, 0, 0) for d in range(-600, 601, 60)]}, [obj()])["unmatched"]
@@ -66,3 +68,11 @@ def test_fast_ship_matches_at_the_objects_own_second(run):
     s = [(d, 25. + 10.3*d/(111320*np.cos(np.radians(59.9))), 59.9, 20, 90) for d in range(-600, 601, 60)]; lon, lat = radar_position(dict(t=T0, lon=25., lat=59.9, ve=10.3, vn=0.), dict(OBJ, t=T0+37.5))
     assert run({5*10**8: s}, [obj(lon=lon, lat=lat, t=T0+37.5)])["counts"]["matched"] == 1
 def test_length_text(): assert [A.size_text(dict(extent_m=e, length_m=l))[1] for e, l in ((150, 122), (500, 130), (300, 215))] == ["~120 m", "Length unclear", "200 m or more"]
+
+def test_moskva_replay_claims():
+    import json
+    r = json.load(open(A.ROOT/"baltic/web/moskva/replay.json")); f = {x["day"]: x["contacts"] for x in r["frames"]}
+    free = {d: [c for c in cs if not c["fixed"]] for d, cs in f.items()}; assert [len(free[d]) for d in sorted(free)] == [5, 5, 0] and all(sum(c["fixed"] for c in cs) == 3 for cs in f.values())
+    m = next(c for c in f["2022-04-13"] if c["main"]); assert m["m_published"] == 6 and m["size"] == "~200 m" and sum(0 < c["m_published"] < 5000 for c in free["2022-04-13"]) == 4
+    a = next(c for c in f["2022-04-12"] if c["main"]); e, n = metres(a["lon"], a["lat"], r["photo"]["lon"], r["photo"]["lat"]); assert 4500 < np.hypot(e, n) < 5200
+from baltic.match import metres

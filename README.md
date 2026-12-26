@@ -17,7 +17,7 @@ Radar isn't live. A detailed pass covers any one spot about every two days, and 
 
 Wrongly listing a ship that was broadcasting is the worst mistake this can make, so an object is listed only if no ship fits it or could have been there, it isn't at that spot on other dates, at least two other passes looked there, several ships were being heard nearby, and it looks at least 40 m long. Even then it's unidentified: it could be a missed signal, a jammed GPS, an exempt vessel or a detector mistake.
 
-**Status, December 26, 2026:** the live map works and the listing rules are tested on made-up cases. They haven't been checked against a real recorded pass yet.
+**Status, December 26, 2026:** the live map works. In the first real pass, 65 of 68 broadcasting ships of 50 m or longer were matched to a radar object. Recording started 13 minutes after that pass, so nothing was listed from it, and the listing rules still need a fully recorded pass.
 
 Setup needs the Lake Ontario data and `scripts/train_v15.py` first, because the length model learns from those ships. Then:
 
@@ -29,6 +29,10 @@ Setup needs the Lake Ontario data and `scripts/train_v15.py` first, because the 
 ```
 
 These build the land mask, train the length model, process the last 14 days of radar so fixed objects can be recognised, and start the recorder and the page at http://localhost:8150. Passes can only be checked while the recorder is running.
+
+### Moskva replay
+
+`http://localhost:8150/moskva.html` replays what the detector finds in free radar images from April 2022, around the loss of the Russian cruiser Moskva. Press Play, or H to hide the controls for recording. On April 13, its largest contact is 6 m from the position [published by H I Sutton](https://www.navalnews.com/naval-news/2022/04/satellite-image-pinpoints-russian-cruiser-moskva-as-she-burned/). He almost certainly used the same radar pass, so this repeats his finding rather than confirming it independently. The detector can't identify ships, and the April 12 contact was picked knowing where the ship was a day later. `baltic/moskva.py` reproduces the detections.
 
 ## Lake Ontario results so far
 

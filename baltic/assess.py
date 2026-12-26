@@ -93,6 +93,18 @@ def number(con, oid):
     con.execute("create table if not exists contact(num integer primary key autoincrement, id text unique)"); con.execute("insert or ignore into contact(id) values(?)", (oid,)); con.commit()
     return con.execute("select num from contact where id=?", (oid,)).fetchone()[0]          # never reused
 
+def reception(tracks, t):
+    """Share of ships in each area that were heard within 6 minutes of the pass, out of all known to be there around then.
+    At the edge of radio range a ship can sit at anchor and be heard once an hour, so silence there means nothing."""
+    cells = {}
+    for k, tr in tracks.items():
+        near = [r for r in tr if abs(r[0] - t) < 10800]
+        if not near: continue
+        r = min(near, key=lambda r: abs(r[0] - t)); a, b = int(r[1] // CELL[0]), int(r[2] // CELL[1])
+        for i in (-1, 0, 1):
+            for j in (-1, 0, 1): cells.setdefault((a+i, b+j), []).append(abs(r[0] - t) < 360)
+    return {c: (sum(v), sum(v) / len(v)) for c, v in cells.items()}
+
 def assess(ms, all_objs, con):
     """One satellite pass, which may be several scenes. Returns None when nobody was listening."""
     t0, t1 = min(ts(m["start"]) for m in ms), max(ts(m["end"]) for m in ms); t = (t0 + t1) / 2; key = pass_key(ms[0])
@@ -109,18 +121,14 @@ def assess(ms, all_objs, con):
     m = {clean[j]: v for j, v in match(ships, [objs[i] for i in clean]).items()}; left = [i for i in range(len(ships)) if i not in {a for a, _ in m.values()}]
     m |= {echo[j]: (left[a], d) for j, (a, d) in match([ships[i] for i in left], [objs[i] for i in echo]).items()}
     used = {ships[a]["mmsi"] for a, _ in m.values()}; placed = {s["mmsi"]: s for s in ships}
-    cells = {}                                   # reception at the time of the pass: several different ships heard nearby within 15 minutes
-    for k, lon, lat in con.execute("select distinct mmsi,lon,lat from pos where t between ? and ?", ((t0 - 900, t1 + 900) if good else (t0 - 900, t1 + 2400))):
-        a, b = int(lon // CELL[0]), int(lat // CELL[1])
-        for i in (-1, 0, 1):
-            for j in (-1, 0, 1): cells.setdefault((a+i, b+j), set()).add(k)
+    cells = reception(tracks, t)
     others, history = all_objs[all_objs.pas != key], [(pass_key(q), Outline(q["outline"])) for q in scenes() if pass_key(q) != key]
-    out, why = [], dict(matched=len(m), fixed=0, echo=0, edge=0, unheard=0, small=0, near_shore=0, near_ship=0, stale_ship=0, jumped=0, no_history=0); jammed = len(jumpy) >= max(5, 0.03 * len(tracks))
+    out, why = [], dict(matched=len(m), fixed=0, echo=0, edge=0, unheard=0, small=0, near_shore=0, near_ship=0, stale_ship=0, jumped=0, no_history=0, late=0); jammed = len(jumpy) >= max(5, 0.03 * len(tracks))
     for i, x in enumerate(objs):
         if i in m: continue
         e, n = metres(others.lon.astype(float), others.lat.astype(float), x["lon"], x["lat"])
         reason = ("fixed" if (np.hypot(e, n) < 150).any() else "echo" if x["side_echo"] else "edge" if x["edge"] else "small" if x["length_m"] < MIN_LENGTH or x["peak_snr"] < MIN_SNR
-                  else "near_shore" if x["shore_km"] < MIN_SHORE_KM else "unheard" if len(cells.get((int(x["lon"] // CELL[0]), int(x["lat"] // CELL[1])), ())) < 3
+                  else "near_shore" if x["shore_km"] < MIN_SHORE_KM else "late" if not good else "unheard" if (h := cells.get((int(x["lon"] // CELL[0]), int(x["lat"] // CELL[1])), (0, 0)))[0] < 3 or h[1] < 0.8
                   else "no_history" if len({k for k, p in history if p.contains_point((x["lon"], x["lat"]))}) < 2 else "jumped" if jammed else could_explain(x, tracks, placed, used, jumpy, t, info))
         if reason: why[reason] += 1; continue
         near = []
