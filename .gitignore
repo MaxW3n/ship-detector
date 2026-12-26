@@ -1,0 +1,7 @@
+data/*
+!data/hand_labels.csv
+!data/auto_labels.csv
+outputs/
+.venv/
+__pycache__/
+*.pt
