@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Baltic Watch</title>
+<meta name="description" content="Live ships in the northern Baltic, and radar contacts that no broadcast explains."><link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#hlist">Skip to unbroadcast contacts</a>
+<header><h1>Baltic Watch</h1><div class="stat"><i id="led"></i><span id="feed">Connecting</span></div>
+<div class="stat"><b id="nShips">0</b> broadcasting</div><div class="stat hot"><b id="nHid">0</b> <span>unbroadcast, last 3 days</span></div>
+<div class="stat grow">Last radar <b id="last">none yet</b></div><div class="stat">Next radar <b id="next">--:--:--</b></div><div class="stat clock"><b id="clock"></b> UTC</div></header>
+<nav id="tabs"><button data-p="ships" aria-pressed="true">Broadcasting</button><button data-p="hidden" aria-pressed="false">Unbroadcast</button></nav>
+<aside id="ships" aria-label="Broadcasting ships"><div class="head"><h2>Broadcasting</h2><button id="moving" aria-pressed="false">Moving only</button></div>
+<label class="search"><span class="sr">Search ships</span><input id="q" type="search" placeholder="Name, MMSI, type or destination" autocomplete="off" spellcheck="false"></label><div id="list" class="scroll"></div></aside>
+<main><div id="map"></div><div id="card" hidden></div><div id="layers"><button data-l="cables" aria-pressed="true">Cables</button><button data-l="sweep" aria-pressed="true">Radar area</button><button data-l="grid" aria-pressed="true">Grid</button></div><div id="cur"></div></main>
+<aside id="hidden" aria-label="Unbroadcast contacts"><div class="head"><h2>Unbroadcast</h2></div><div id="hlist" class="scroll" tabindex="-1"></div></aside>
+<footer><p id="why">Unbroadcast means radar saw a ship-sized object that no received broadcast explains. Causes include missed signals, jammed GPS, exempt vessels and detector mistakes. It isn't evidence of wrongdoing.</p>
+<p>Ships: Fintraffic / <a href="https://www.digitraffic.fi/en/">digitraffic.fi</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Radar: contains modified Copernicus Sentinel data 2026. Map: <a href="https://openfreemap.org">OpenFreeMap</a> <a href="https://www.openmaptiles.org/">© OpenMapTiles</a>, data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, which also supplies the cables.</p></footer>
+<script src="vendor/maplibre-gl.js"></script><script src="vendor/mqtt.min.js"></script><script src="app.js"></script></body></html>

@@ -25,12 +25,12 @@ def _terms(x, y):
     return np.stack([x**i * y**j for i in range(DEG + 1) for j in range(DEG + 1 - i)], -1)
 
 class SceneGeo:
-    def __init__(self, grid):
-        g = np.asarray(grid, float)
+    def __init__(self, grid, level_m=LAKE_LEVEL_M, origin=(LON0, LAT0)):
+        g = np.asarray(grid, float); self.origin = origin
         row = g[:, 0]
-        col = g[:, 1] + (g[:, 4] - LAKE_LEVEL_M) / np.tan(np.radians(g[:, 5])) / PIXEL_M
+        col = g[:, 1] + (g[:, 4] - level_m) / np.tan(np.radians(g[:, 5])) / PIXEL_M
         self._rc0 = np.array([row.mean(), col.mean()]); self._rcs = np.array([row.std(), col.std()])
-        L = _terms(g[:, 2] - LON0, g[:, 3] - LAT0)
+        L = _terms(g[:, 2] - origin[0], g[:, 3] - origin[1])
         P = _terms((row - self._rc0[0]) / self._rcs[0], (col - self._rc0[1]) / self._rcs[1])
         self._inv, *_ = np.linalg.lstsq(L, np.c_[row, col], rcond=None)
         self._fwd, *_ = np.linalg.lstsq(P, g[:, 2:4], rcond=None)
@@ -38,7 +38,7 @@ class SceneGeo:
         self.residual_px = np.abs(L @ self._inv - np.c_[row, col]).max(0)
 
     @classmethod
-    def from_file(cls, path): return cls(read_grid(path))
+    def from_file(cls, path, **kw): return cls(read_grid(path), **kw)
 
     def _p(self, row, col):
         row, col = np.broadcast_arrays(np.asarray(row, float), np.asarray(col, float))
@@ -49,7 +49,7 @@ class SceneGeo:
         return v[..., 0], v[..., 1]
 
     def to_pixel(self, lon, lat):
-        v = _terms(np.asarray(lon, float) - LON0, np.asarray(lat, float) - LAT0) @ self._inv
+        v = _terms(np.asarray(lon, float) - self.origin[0], np.asarray(lat, float) - self.origin[1]) @ self._inv
         return v[..., 0], v[..., 1]
 
     def incidence_and_range(self, row, col):
